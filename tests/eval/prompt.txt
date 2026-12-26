@@ -1,0 +1,11 @@
+Read SPEC.md in this directory and complete the task it describes.
+
+Use the `pat` skill (Patterns) for engineering guidance: detect the context, load only the references relevant to this task, and apply idiomatic patterns. Do not load references you do not need.
+
+When finished, report:
+1. Which references from the Patterns skill you read and why.
+2. Which design patterns you applied and where.
+3. The final test result.
+4. Assumptions and anything not verified.
+
+Confine all file changes to this directory (build/metrics).

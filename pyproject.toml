@@ -1,0 +1,22 @@
+# pyproject.toml - tooling-only virtual project for Patterns.
+#
+# Patterns ships NO installable Python package and NO runtime dependencies.
+# This file exists only to carry a uv.lock for repo-wide dev tooling (ruff,
+# pyright) so lint installs are reproducible. The runtime artifact is the
+# plugin/skill directory under plugins/patterns/, which has no Python.
+#
+# [tool.uv] package = false marks this a virtual project: `uv sync` provisions
+# the lint tooling into .venv without building or installing a package.
+[project]
+name = "patterns-tooling"
+version = "0.1.0"
+description = "Dev tooling for the Patterns Agent Skill (lint + tests). Not a runtime package."
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+lint = ["ruff==0.17.5", "pyright==1.1.414"]
+test = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false

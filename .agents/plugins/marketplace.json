@@ -1,0 +1,23 @@
+{
+  "name": "dkhokhlov-patterns",
+  "interface": {
+    "displayName": "Patterns"
+  },
+  "plugins": [
+    {
+      "name": "patterns",
+      "source": {
+        "source": "local",
+        "path": "./plugins/patterns"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "interface": {
+        "displayName": "Patterns"
+      }
+    }
+  ]
+}

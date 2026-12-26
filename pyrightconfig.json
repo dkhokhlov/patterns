@@ -1,0 +1,11 @@
+{
+  "include": ["tests"],
+  "exclude": ["**/.venv", "**/__pycache__", "**/.pytest_cache", "**/.ruff_cache", "plugins"],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic",
+  "reportUndefinedVariable": "error",
+  "reportDuplicateImport": "error",
+  "reportInvalidStringEscapeSequence": "warning",
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none"
+}

@@ -1,0 +1,22 @@
+# Ruff config for `make lint-ruff`.
+#
+# The rule set is pinned to HARD errors only, mirroring the lint-shell
+# philosophy: only real bugs block; style debt stays advisory and is NOT in
+# the fatal select.
+#
+#   E9     syntax / runtime errors (E901, E999)
+#   F811   redefinition of unused (e.g. duplicate imports)
+#   F821   undefined name (real bugs)
+#   EXE001 shebang present but file not executable
+#
+# extend-exclude skips the runtime plugin tree (no Python there), vendored
+# tooling dirs, and caches. ruff respects .gitignore by default; the entries
+# below make the exclusion explicit and deterministic.
+extend-exclude = [
+    "plugins/**",
+    ".venv/**",
+    "build/**",
+]
+
+[lint]
+select = ["E9", "F811", "F821", "EXE001"]

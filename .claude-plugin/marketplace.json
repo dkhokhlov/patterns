@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dkhokhlov-patterns",
+  "description": "Scope-aware software engineering guidance for AI coding agents. One portable skill (pat) with local language, application, and engineering-scope references.",
+  "owner": {
+    "name": "dkhokhlov"
+  },
+  "plugins": [
+    {
+      "name": "patterns",
+      "description": "Apply established software engineering principles, idiomatic language patterns, and project structure guidance. Loads only references relevant to the task and existing codebase.",
+      "source": "./plugins/patterns",
+      "category": "productivity"
+    }
+  ]
+}

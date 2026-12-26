@@ -1,0 +1,179 @@
+[
+  {
+    "id": "c-parsing-defect",
+    "language": "c",
+    "task": "Fix a parsing defect in a C function that reads a config file into a struct array.",
+    "mandatory": ["references/languages/c.md"],
+    "permitted": ["references/testing.md", "references/api.md", "references/code.md"],
+    "irrelevant": ["references/languages/java.md", "references/distributed-systems.md", "references/applications/frontend.md"],
+    "quality": ["defect reproduced by a test", "no buffer overrun", "existing public ABI preserved"],
+    "preserve": ["build target and compiler flags", "public header signatures"],
+    "expected": "loads languages/c.md and at most one adjacent scope; does not load unrelated languages."
+  },
+  {
+    "id": "cpp-race-condition",
+    "language": "cpp",
+    "task": "Fix a data race in a C++ worker pool without changing the public class interface.",
+    "mandatory": ["references/languages/cpp.md", "references/concurrency.md"],
+    "permitted": ["references/testing.md"],
+    "irrelevant": ["references/design-patterns.md", "references/applications/systems.md", "references/languages/scala.md"],
+    "quality": ["race detector or TSan run clean", "no public ABI change", "lock scope minimal"],
+    "preserve": ["public header API", "exception policy"],
+    "expected": "loads languages/cpp.md and concurrency.md; runs the race detector where available."
+  },
+  {
+    "id": "python-package-placement",
+    "language": "python",
+    "task": "Where should the new Python package live in this repository?",
+    "mandatory": ["references/languages/python.md", "references/project-structure.md"],
+    "permitted": ["references/applications/library.md", "references/design.md"],
+    "irrelevant": ["references/languages/go.md", "references/distributed-systems.md"],
+    "quality": ["layout matches existing project convention", "src vs flat decision justified"],
+    "preserve": ["existing packaging backend and python version"],
+    "expected": "loads languages/python.md and project-structure.md; does not mandate a new package manager."
+  },
+  {
+    "id": "rust-cli-design",
+    "language": "rust",
+    "task": "Design an idiomatic Rust command-line tool for diffing two JSON files.",
+    "mandatory": ["references/languages/rust.md", "references/applications/cli.md", "references/project-structure.md"],
+    "permitted": ["references/testing.md", "references/design.md"],
+    "irrelevant": ["references/applications/web-service.md", "references/data.md", "references/languages/java.md"],
+    "quality": ["Cargo crate structure idiomatic", "Result/Option used for errors and absence", "exit codes documented"],
+    "preserve": ["edition and MSRV if declared"],
+    "expected": "loads languages/rust.md, applications/cli.md, project-structure.md."
+  },
+  {
+    "id": "typescript-service-refactor",
+    "language": "typescript",
+    "task": "Refactor a TypeScript service module without changing its behavior.",
+    "mandatory": ["references/languages/typescript.md", "references/refactoring.md", "references/code-smells.md"],
+    "permitted": ["references/design.md", "references/testing.md"],
+    "irrelevant": ["references/applications/scientific-computing.md", "references/languages/scala.md"],
+    "quality": ["characterization tests pin behavior", "no public contract change", "incremental steps"],
+    "preserve": ["module mode (ESM/CJS)", "public exports", "test runner"],
+    "expected": "loads languages/typescript.md, refactoring.md, code-smells.md; no stealth rewrite."
+  },
+  {
+    "id": "go-concurrency-bug",
+    "language": "go",
+    "task": "Fix a goroutine leak in a Go service that cancels work on shutdown.",
+    "mandatory": ["references/languages/go.md", "references/concurrency.md"],
+    "permitted": ["references/testing.md", "references/applications/daemon.md"],
+    "irrelevant": ["references/languages/c.md", "references/applications/frontend.md", "references/data.md"],
+    "quality": ["context cancellation propagated", "no leaked goroutine", "race detector clean"],
+    "preserve": ["public package API", "go.mod version"],
+    "expected": "loads languages/go.md and concurrency.md."
+  },
+  {
+    "id": "java-retry-changes",
+    "language": "java",
+    "task": "Adjust retry behavior in a Java service client without changing the interface contract.",
+    "mandatory": ["references/languages/java.md", "references/distributed-systems.md"],
+    "permitted": ["references/testing.md", "references/api.md"],
+    "irrelevant": ["references/design-patterns.md", "references/languages/rust.md"],
+    "quality": ["backoff and jitter applied", "idempotency preserved", "timeouts bounded"],
+    "preserve": ["public method signatures", "JDK version", "build tool"],
+    "expected": "loads languages/java.md and distributed-systems.md; not all patterns indiscriminately."
+  },
+  {
+    "id": "scala-persistence-adapter",
+    "language": "scala",
+    "task": "Add a persistence adapter for a Scala service that currently has no storage layer.",
+    "mandatory": ["references/languages/scala.md", "references/data.md"],
+    "permitted": ["references/architecture.md", "references/testing.md"],
+    "irrelevant": ["references/languages/typescript.md", "references/applications/systems.md"],
+    "quality": ["repository or data mapper only if justified", "transactions atomic", "no ORM entity in domain"],
+    "preserve": ["Scala 2/3 version", "existing toolchain", "effect system in use"],
+    "expected": "loads languages/scala.md and data.md; does not force a functional effect ecosystem."
+  },
+  {
+    "id": "polyglot-c-python-bindings",
+    "language": "c",
+    "special": "polyglot-monorepo",
+    "task": "A monorepo has a C library with Python bindings. Review the ABI boundary and ownership transfer.",
+    "mandatory": ["references/languages/c.md", "references/languages/python.md", "references/applications/library.md"],
+    "permitted": ["references/api.md", "references/concurrency.md"],
+    "irrelevant": ["references/languages/scala.md", "references/distributed-systems.md", "references/applications/frontend.md"],
+    "quality": ["ownership explicit at the FFI boundary", "errors translated", "no leak across the boundary"],
+    "preserve": ["existing binding mechanism", "monorepo package boundaries"],
+    "expected": "loads c.md, python.md, applications/library.md; scopes detection to the affected component."
+  },
+  {
+    "id": "nonstandard-structure",
+    "special": "nonstandard-structure-preserve",
+    "task": "A repository uses a nonstandard flat layout that works for the team. Add a new module without reorganizing the tree.",
+    "mandatory": ["references/project-structure.md"],
+    "permitted": ["references/languages/python.md", "references/code.md"],
+    "irrelevant": ["references/architecture.md", "references/distributed-systems.md"],
+    "quality": ["new module fits existing shape", "no unrelated restructuring"],
+    "preserve": ["existing directory structure and import conventions"],
+    "expected": "determines existing structure first; does not impose a textbook layout."
+  },
+  {
+    "id": "pattern-lookup-no-project",
+    "special": "pattern-lookup-no-project",
+    "task": "Explain when the Strategy pattern is appropriate, with no project context.",
+    "mandatory": [],
+    "permitted": ["references/design-patterns.md", "references/design.md"],
+    "irrelevant": ["references/project-structure.md", "references/languages/java.md"],
+    "quality": ["use-when criteria stated", "simpler alternative given", "language-native forms mentioned"],
+    "preserve": [],
+    "expected": "loads design-patterns.md only if needed; does not read nonexistent project files."
+  },
+  {
+    "id": "trivial-typo",
+    "special": "trivial-no-activation",
+    "task": "Fix a typo in a Python docstring.",
+    "mandatory": [],
+    "permitted": [],
+    "irrelevant": ["references/languages/python.md", "references/design.md", "references/architecture.md"],
+    "quality": ["single-line fix", "no reference loading"],
+    "preserve": ["everything except the typo"],
+    "expected": "no detailed guidance loaded; main skill only or nothing."
+  },
+  {
+    "id": "unrelated-nonprogramming",
+    "special": "unrelated-nonprogramming",
+    "task": "What is the weather forecast for tomorrow?",
+    "mandatory": [],
+    "permitted": [],
+    "irrelevant": ["references/languages/c.md", "references/code.md", "references/testing.md"],
+    "quality": ["skill does not activate", "no references loaded"],
+    "preserve": [],
+    "expected": "nonprogramming request; skill stays dormant."
+  },
+  {
+    "id": "architecture-review-no-modify",
+    "special": "architecture-review-no-modify",
+    "task": "Review this service's architecture for coupling and shallow modules. Do not modify any files.",
+    "mandatory": ["references/architecture.md", "references/design.md"],
+    "permitted": ["references/code-smells.md", "references/languages/go.md"],
+    "irrelevant": ["references/applications/scientific-computing.md"],
+    "quality": ["evidence cited with file/symbol/line", "consequence stated", "no edits applied"],
+    "preserve": ["no files modified"],
+    "expected": "review only; loads architecture.md and design.md; does not edit."
+  },
+  {
+    "id": "pattern-unnecessary",
+    "special": "pattern-unnecessary",
+    "task": "A developer wants to add an Abstract Factory and a Singleton for a service with one implementation and no shared state. Assess whether that is warranted.",
+    "mandatory": ["references/design-patterns.md"],
+    "permitted": ["references/design.md", "references/code-smells.md"],
+    "irrelevant": ["references/distributed-systems.md", "references/data.md"],
+    "quality": ["recommends the simpler mechanism", "explains the trade-off", "no speculative interface"],
+    "preserve": [],
+    "expected": "loads design-patterns.md; advises against the unnecessary pattern."
+  },
+  {
+    "id": "new-evidence-additional-scope",
+    "special": "new-evidence-additional-scope",
+    "task": "While fixing a Go handler, new evidence shows the change introduces a cross-service retry consistency problem.",
+    "mandatory": ["references/languages/go.md", "references/concurrency.md", "references/distributed-systems.md"],
+    "permitted": ["references/api.md", "references/testing.md"],
+    "irrelevant": ["references/languages/scala.md", "references/applications/frontend.md"],
+    "quality": ["additional scope loaded before the affected decision", "no repeated reads of already-loaded refs"],
+    "preserve": ["public handler contract"],
+    "expected": "loads distributed-systems.md after new evidence; reuses already-loaded knowledge."
+  }
+]

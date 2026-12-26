@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "patterns",
+  "version": "0.1.0",
+  "description": "Scope-aware software engineering guidance for AI coding agents. Detects language, application type, and engineering scope, then loads only the relevant local references.",
+  "author": {
+    "name": "dkhokhlov",
+    "url": "https://github.com/dkhokhlov"
+  },
+  "homepage": "https://github.com/dkhokhlov/patterns",
+  "repository": "https://github.com/dkhokhlov/patterns",
+  "license": "MIT",
+  "keywords": [
+    "patterns",
+    "software-engineering",
+    "best-practices",
+    "code-review",
+    "refactoring",
+    "design-patterns",
+    "skills"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Patterns",
+        "shortDescription": "Scope-aware software engineering guidance for AI coding agents.",
+        "longDescription": "Patterns applies established software engineering principles, design patterns, language idioms, and application structure conventions without loading an entire handbook into context. It detects the language, application type, and engineering scope relevant to a task, then loads only the matching local references.",
+        "developerName": "dkhokhlov",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/dkhokhlov/patterns",
+        "defaultPrompt": [
+          "Apply established software engineering principles, idiomatic language patterns, and project structure guidance for this task.",
+          "Load only the references relevant to the task and the existing codebase."
+        ]
+      }
+    }
+  }
+}

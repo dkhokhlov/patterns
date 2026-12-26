@@ -1,0 +1,6 @@
+interface:
+  display_name: Patterns
+  short_description: Scope-aware software engineering guidance for AI coding agents.
+  default_prompt: Apply established software engineering principles, idiomatic language patterns, and project structure guidance for this task. Load only the references relevant to the task and the existing codebase.
+policy:
+  allow_implicit_invocation: true
